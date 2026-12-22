@@ -16,15 +16,15 @@ pipeline {
 
         stage('Build & Execute Script') {
             steps {
-                echo 'Running first.py...'
-                bat '"%PYTHON%" first.py'
+                echo 'Running app.py...'
+                bat '"%PYTHON%" app.py'
             }
         }
 
         stage('Code Stability Check') {
             steps {
                 echo 'Checking Python code...'
-                bat '"%PYTHON%" -m py_compile first.py'
+                bat '"%PYTHON%" -m py_compile app.py'
                 echo 'Code is stable!'
             }
         }
