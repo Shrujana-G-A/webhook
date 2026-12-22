@@ -1,5 +1,8 @@
 pipeline {
     agent any
+    environment {
+        PYTHON = 'C:\\Users\\HARISH KUMAR\\AppData\\Local\\Programs\\Python\\Python311\\python.exe'
+    }
 
     stages {
         stage('Checkout Source Code') {
