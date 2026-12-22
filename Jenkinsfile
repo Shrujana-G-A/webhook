@@ -1,5 +1,7 @@
+
 pipeline {
     agent any
+
     environment {
         PYTHON = 'C:\\Users\\HARISH KUMAR\\AppData\\Local\\Programs\\Python\\Python311\\python.exe'
     }
@@ -15,21 +17,22 @@ pipeline {
         stage('Build & Execute Script') {
             steps {
                 echo 'Running first.py...'
-                bat 'python first.py'
+                bat '"%PYTHON%" first.py'
             }
         }
 
         stage('Code Stability Check') {
             steps {
-                echo 'Verifying pipeline execution...'
-                bat 'echo "Python script executed successfully!"'
+                echo 'Checking Python code...'
+                bat '"%PYTHON%" -m py_compile first.py'
+                echo 'Code is stable!'
             }
         }
     }
 
     post {
         success {
-            echo 'SUCCESS: CI Pipeline completed successfully!'
+            echo 'SUCCESS: Pipeline completed!'
         }
         failure {
             echo 'FAILURE: Pipeline failed. Check build logs.'
